@@ -2,6 +2,8 @@ name: code-quality
 
 on:
   push:
+    branches:
+      - main
   pull_request:
   schedule:
     - cron:  '56 4 * * *'
@@ -16,6 +18,8 @@ jobs:
           - '8.1'
           - '8.2'
           - '8.3'
+          - '8.4'
+          - '8.5'
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -38,17 +42,23 @@ jobs:
             core: '12.4'
           - php: '8.3'
             core: '12.4'
+          - php: '8.4'
+            core: '12.4'
           - php: '8.2'
-            core: '13.0'
+            core: '13.4'
           - php: '8.3'
-            core: '13.0'
-          - php: '8.2'
-            core: '13.1'
-          - php: '8.3'
-            core: '13.1'
+            core: '13.4'
+          - php: '8.4'
+            core: '13.4'
+          - php: '8.5'
+            core: '13.4'
           - php: '8.2'
             core: 'main'
           - php: '8.3'
+            core: 'main'
+          - php: '8.4'
+            core: 'main'
+          - php: '8.5'
             core: 'main'
     steps:
       - name: Checkout
