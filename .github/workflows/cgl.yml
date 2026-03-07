@@ -75,3 +75,20 @@ jobs:
 
       - name: phpstan
         run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s phpstan
+
+  xliff-lint:
+    name: XLIFF linter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      - name: Lint XLIFF files
+        run: |
+          files=$(find . -name '*.xlf' -not -path './.Build/*')
+          if [ -z "$files" ]; then
+            echo "No XLIFF files found — skipping."
+            exit 0
+          fi
+          wget -q https://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd
+          echo "$files" | xargs xmllint --schema xliff-core-1.2-strict.xsd --noout
